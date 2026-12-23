@@ -397,6 +397,8 @@ test('quiz state survives hash navigation; reset only via restart button or quiz
   assert.ok(restart && restart[1].includes('resetQuiz()'), 'restart handler calls resetQuiz()');
   const tabQuiz = app.match(/getElementById\('tab-quiz'\)\.addEventListener\('click', function \(\) \{([\s\S]*?)\}\);/);
   assert.ok(tabQuiz && tabQuiz[1].includes('resetQuiz()'), 'quiz tab click handler calls resetQuiz()');
+  assert.ok(tabQuiz && tabQuiz[1].includes("if (window.location.hash === '#/quiz') renderQuiz()"), 'quiz tab handler re-renders immediately when already on #/quiz (no hashchange fires)');
+  assert.ok(tabQuiz && tabQuiz[1].indexOf('resetQuiz()') < tabQuiz[1].indexOf("window.location.hash = '#/quiz'"), 'reset happens before the hash assignment');
   const tabKlassen = app.match(/getElementById\('tab-klassen'\)\.addEventListener\('click', function \(\) \{([\s\S]*?)\}\);/);
   assert.ok(tabKlassen && !tabKlassen[1].includes('resetQuiz()'), 'klassen tab does not reset');
   assert.ok(app.includes("window.addEventListener('hashchange', render)"), 'hashchange routes through render without reset');
