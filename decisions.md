@@ -67,3 +67,10 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Alternatives: cover with object-position (crops), contain with background (bands).
 - Decided-by: planner
 - Status: Accepted in PR #2
+
+## D09: Quiz UI details not fixed by the card
+- Context: card poe-003 specified the quiz data, scoring, flow, result template and fade-in verbatim, but not the concrete markup/CSS for the progress bar, option buttons, rank badges, result cards or tab state handling.
+- Decision: question card is a .quiz-card panel with a "Frage X von 7" line and a 6px gold progress bar (width X/7); options are full-width buttons with min-height 48px; results are full-width tappable .result-card buttons with a gold "Platz N" pill, lazy class art via the existing classArt(), and the verbatim explanation template; the fade-in is a .fade-in class running a 200ms opacity keyframe on the question card and each result card; both tabs set class active + aria-selected per current hash; entering #/quiz resets the in-memory answers.
+- Alternatives: progress as text only (card requires a bar), rank as plain text (card requires a badge), navigating result taps via location.assign instead of hash (breaks phone back button).
+- Decided-by: coding-agent
+- Status: Proposed in PR #3
