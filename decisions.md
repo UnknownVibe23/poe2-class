@@ -95,3 +95,36 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Alternatives: reweighting quiz answers (broader blast radius).
 - Decided-by: planner
 - Status: Accepted in PR #4
+
+## D13: Quiz rebalance via tag and weight changes
+- Context: across all 864 quiz answer combinations first place went to krieger 314 / moench 188 / jaegerin 2 / druide 1 / duellant 0 / schatten 0; moench, duellant and schatten shared identical tags and moench won ties by array order.
+- Decision: tags krieger [Nahkampf,Robust,Einsteigerfreundlich], jaegerin [Nahkampf,Fernkampf,Schnell,Einsteigerfreundlich], duellant [Nahkampf,Schnell,Methodisch], schatten [Nahkampf,Komplex,Methodisch], druide [Nahkampf,Zauber,Komplex,Robust]; weights q1d/q6c Begleiter 3, q3b {Schnell 2, Methodisch 1}; verified even spread 40-131 wins per class.
+- Alternatives: reweighting quiz answers only (insufficient), new vocabulary tags (bigger data model change).
+- Decided-by: planner
+- Status: Proposed in PR #5
+
+## D14: Quiz answers persist across hash navigation
+- Context: opening a class from quiz results and pressing back restarted the quiz because the route reset answers (D09 rule).
+- Decision: quiz answers persist across hash navigation; reset ONLY via "Quiz neu starten" or explicit Quiz tab activation; supersedes the D09 reset rule.
+- Alternatives: persisting to sessionStorage (survives reloads but untestable offline, not required).
+- Decided-by: planner
+- Status: Proposed in PR #5
+
+## D15: Master-at-Arms shipped with 1.0
+- Context: the Master-at-Arms desc claimed it arrives after the 1.0 start; GGG's official full-release page confirms both Duelist ascendancies (Knight, Master-at-Arms) shipped with 1.0 on 2026-12-11.
+- Decision: desc rewritten (third weapon set, thrown weapons, expert in a thousand forms of combat).
+- Alternatives: keep a release-note style caveat (wrong).
+- Decided-by: planner
+- Status: Proposed in PR #5
+
+## D16: 1.0 rework text updates
+- Context: 1.0 reworked the Mercenary reload (background reloads), Infernalist (hound pack, Demon Magus), Blood Mage (tendrils, reservoir, raising the slain) and Acolyte of Chayula (Decay, chaos ailments); Druid has Bear/Wolf/Wyvern forms via Talisman.
+- Decision: Söldner/Infernalist/Blood Mage/Acolyte/Invoker descs and Druide desc + weapons updated accordingly, incl. "Sprenggeschosse"/"Blitzbolzen" wording and client terms "Zauberschutz"/"Abgründiger Lich".
+- Decided-by: planner
+- Status: Proposed in PR #5
+
+## D17: German ascendancy names via nameDe field
+- Context: German client uses German ascendancy names (cross-verified marvolomania.de + 4fansites.de against client data).
+- Decision: new nameDe field per ascendancy; display shows "nameDe (name)" when they differ, single name when identical; desc first-mentions aligned to client names; English name stays the data key.
+- Decided-by: planner
+- Status: Proposed in PR #5
