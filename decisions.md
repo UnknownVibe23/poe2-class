@@ -45,25 +45,39 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Decision: `.asc-card p.kurz` with gold-bright color, italic style and an 8px bottom margin (specificity needed to override `.asc-card p { margin: 0 }`).
 - Alternatives: reusing the `.chip` pill style or leaving the kurz as plain body text.
 - Decided-by: coding-agent
-- Status: Proposed in PR #2
+- Status: Accepted in PR #2
 
 ## D06: Image requests send no Referer
 - Context: the site is served from GitHub Pages; the image CDN rejects cross-origin requests that carry a Referer header (direct, Referer-free opens of the same URLs succeed).
 - Decision: every generated <img> tag carries referrerpolicy="no-referrer", matching the proven-working Referer-free request shape.
 - Alternatives: self-hosting images in the repo (public redistribution of copyrighted art on a public Pages site, rejected).
 - Decided-by: planner
-- Status: Proposed in PR #2
+- Status: Accepted in PR #2
 
 ## D07: Artwork displayed uncropped
 - Context: human feedback that cover-cropping cuts the artwork and the text baked into splash images.
 - Decision: .class-art and .asc-art use object-fit: contain with the panel background, so every image is fully visible; letterboxing is accepted as a deliberate framed-portrait look.
 - Alternatives: object-position tweaks with cover (still crops unpredictably across mixed portrait/splash sources).
 - Decided-by: planner
-- Status: Proposed in PR #2
+- Status: Accepted in PR #2
 
 ## D08: Artwork at natural size
 - Context: human feedback that contain-letterboxing bands look bad; cover was rejected earlier for cropping artwork and art-embedded text.
 - Decision: .class-art and .asc-art render at natural aspect ratio (width 100%, height auto, no object-fit). Accepted tradeoff: layout shift while images load on first visit.
 - Alternatives: cover with object-position (crops), contain with background (bands).
 - Decided-by: planner
-- Status: Proposed in PR #2
+- Status: Accepted in PR #2
+
+## D09: Quiz UI details not fixed by the card
+- Context: card poe-003 specified the quiz data, scoring, flow, result template and fade-in verbatim, but not the concrete markup/CSS for the progress bar, option buttons, rank badges, result cards or tab state handling.
+- Decision: question card is a .quiz-card panel with a "Frage X von 7" line and a 6px gold progress bar (width X/7); options are full-width buttons with min-height 48px; results are full-width tappable .result-card buttons with a gold "Platz N" pill, lazy class art via the existing classArt(), and the verbatim explanation template; the fade-in is a .fade-in class running a 200ms opacity keyframe on the question card and each result card; both tabs set class active + aria-selected per current hash; entering #/quiz resets the in-memory answers.
+- Alternatives: progress as text only (card requires a bar), rank as plain text (card requires a badge), navigating result taps via location.assign instead of hash (breaks phone back button).
+- Decided-by: coding-agent
+- Status: Proposed in PR #3
+
+## D10: Gender-neutral result explanation
+- Context: the original template ("…genau hier spielt {name} ihre Stärken aus.") is grammatically wrong for masculine class names (e.g. Krieger, Mönch, Druide, Duellant, Schatten); flagged by the coding agent in PR #3 open questions.
+- Decision: template is "Deine Antworten deuten auf {tagList} hin – das sind die Stärken von {name}."
+- Alternatives: per-gender articles (needlessly complex).
+- Decided-by: planner
+- Status: Proposed in PR #3

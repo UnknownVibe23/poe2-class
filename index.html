@@ -163,6 +163,81 @@ main { padding: 0 16px 24px; max-width: 900px; margin: 0 auto; }
   padding: 12px 16px;
 }
 .btn:active { background: var(--blood); color: var(--text); }
+#back-btn { margin-bottom: 16px; }
+.quiz-card {
+  background: linear-gradient(160deg, var(--panel), var(--panel2));
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 1px rgba(201,163,78,0.25);
+  border-radius: 4px;
+  padding: 16px;
+}
+.quiz-progress {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 6px;
+}
+.quiz-bar {
+  height: 6px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.quiz-bar-fill {
+  height: 100%;
+  background: var(--gold);
+}
+.quiz-card h2 { margin: 0 0 16px; font-size: 20px; }
+.quiz-option {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 8px;
+  font-size: 16px;
+  font-family: Georgia, serif;
+  color: var(--text);
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 12px 16px;
+  text-align: left;
+}
+.quiz-option:active { border-color: var(--gold); color: var(--gold-bright); }
+.result-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: linear-gradient(160deg, var(--panel), var(--panel2));
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 0 1px rgba(201,163,78,0.25);
+  border-radius: 4px;
+  padding: 16px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  color: var(--text);
+}
+.rank-badge {
+  display: inline-block;
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.08em;
+  color: var(--bg);
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.result-card h3 { margin: 0 0 8px; font-size: 20px; }
+.result-explain { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.quiz-actions .btn { margin-bottom: 8px; }
+.fade-in { animation: fadeIn 200ms ease-out; }
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .detail-head { text-align: center; }
 .detail-head h2 { margin: 8px 0 0; font-size: 28px; }
 .asc-card {
@@ -209,7 +284,7 @@ footer {
 <div class="divider">◆</div>
 <nav class="tab-nav" aria-label="Ansichten">
   <button type="button" id="tab-klassen" class="active" aria-selected="true">Klassen</button>
-  <button type="button" id="tab-quiz" disabled>Quiz<span class="badge">bald</span></button>
+  <button type="button" id="tab-quiz" aria-selected="false">Quiz</button>
 </nav>
 <main>
   <section id="view-gallery" aria-label="Klassengalerie">
@@ -217,6 +292,9 @@ footer {
   </section>
   <section id="view-detail" aria-label="Klassendetails" hidden>
     <div id="detail-content"></div>
+  </section>
+  <section id="view-quiz" aria-label="Quiz" hidden>
+    <div id="quiz-content"></div>
   </section>
 </main>
 <footer>Inoffizieller Fan-Guide. Kein offizielles Grinding Gear Games-Produkt.</footer>
@@ -302,7 +380,7 @@ window.POE_DATA = {
       ascendancies: [
         { name: "Infernalist", kurz: "Höllenfeuer und Dämonenkräfte: der Pakt mit der Unterwelt.", desc: "Die Infernalistin beschwört einen Höllenhund, der Gegner in Brand setzt und Treffer für sie einsteckt. Mit Höllenfeuer-Zaubern und einer Dämonen-Verwandlung wird sie selbst zur Katastrophe. Die klassische Hexe – plus Höllenhund.", img: CDN + "assets/poe-2/images/guides/classes/Witch-Infernalist.jpg" },
         { name: "Blood Mage", kurz: "Bezahlt Zauber mit eigenem Blut für rohe Macht.", desc: "Die Blutmagierin zahlt ihre Zauber mit eigenem Leben: Blutmagie-Sprüche, kombiniert mit mächtigem Lebensraub von Gegnern. Riskant, aber roh und stark. Für Hexen, die gern am Abgrund entlangtanzen.", img: CDN + "assets/poe-2/images/guides/classes/Witch-Bloodmage.jpg" },
-        { name: "Lich", kurz: "Seelen und verbotene Künste: düstere Macht ohne Ende.", desc: "Die Lich' opfert Teil ihrer Seele in einem Seelenjuwel: Chaos, Flüche und verbotene Macht ohne Ende. Wer tief genug gräbt, findet sogar die versteckte Variante 'Abyssale Lich'. Die düsterste Hexe von allen.", img: "" }
+        { name: "Lich", kurz: "Seelen und verbotene Künste: düstere Macht ohne Ende.", desc: "Die Lich opfert Teil ihrer Seele in einem Seelenjuwel: Chaos, Flüche und verbotene Macht ohne Ende. Wer tief genug gräbt, findet sogar die versteckte Variante 'Abyssale Lich'. Die düsterste Hexe von allen.", img: "" }
       ]
     },
     {
@@ -335,7 +413,69 @@ window.POE_DATA = {
         { name: "Infiltrator", kurz: "Fallen und Hinterhalte: das perfekte Setup entscheidet.", desc: "Der Infiltrator ist der Meisterdieb: vorbereitete Cooldowns, blendende Schatten, Lockvögel und der perfekte Coup als Finale. Ertrickst Gegner, statt sie zu überrennen. Für Schatten mit Masterplan.", img: CDN + "uploads/images/poe-2/Shadow_Ascendancy_Infiltrator-a4de6393-26c4-47d8-a74b-dbbbc120687f.png" }
       ]
     }
+  ],
+  quiz: [
+    { id: "q1", frage: "Wie schlägst du am liebsten zu?", optionen: [
+      { id: "q1a", text: "Mit Schwert, Hammer oder Faust – ganz nah dran", gewichte: { "Nahkampf": 2 } },
+      { id: "q1b", text: "Aus der Distanz – mit Bogen oder Armbrust", gewichte: { "Fernkampf": 2 } },
+      { id: "q1c", text: "Mit Zaubern und Elementargewalt", gewichte: { "Zauber": 2 } },
+      { id: "q1d", text: "Meine Diener erledigen das für mich", gewichte: { "Begleiter": 2 } }
+    ]},
+    { id: "q2", frage: "Wie stehst du zu Tempo?", optionen: [
+      { id: "q2a", text: "Schnell, schnell, schnell!", gewichte: { "Schnell": 2 } },
+      { id: "q2b", text: "Lieber überlegt: jeden Schritt sauber setzen", gewichte: { "Methodisch": 2 } }
+    ]},
+    { id: "q3", frage: "Ein Kampf bricht aus – was ist dein Instinkt?", optionen: [
+      { id: "q3a", text: "Ich stecke Treffer weg und schlage zurück", gewichte: { "Robust": 2 } },
+      { id: "q3b", text: "Ich weiche aus und suche Lücken", gewichte: { "Schnell": 2 } },
+      { id: "q3c", text: "Ich lege Fallen und locke die Gegner hinein", gewichte: { "Komplex": 2 } }
+    ]},
+    { id: "q4", frage: "Wie anspruchsvoll darf es werden?", optionen: [
+      { id: "q4a", text: "Einsteigerfreundlich: Erfolg ohne viel Übung", gewichte: { "Einsteigerfreundlich": 2 } },
+      { id: "q4b", text: "Richtig tief rein: Kombos und Systeme meistern", gewichte: { "Komplex": 2 } }
+    ]},
+    { id: "q5", frage: "Magst du Vorbereitung und Ressourcen-Management?", optionen: [
+      { id: "q5a", text: "Ja, ich tüftle gern vor dem Kampf", gewichte: { "Methodisch": 2 } },
+      { id: "q5b", text: "Nein, ich will direkt loslegen", gewichte: { "Einsteigerfreundlich": 1, "Schnell": 1 } }
+    ]},
+    { id: "q6", frage: "Wer bist du auf dem Schlachtfeld?", optionen: [
+      { id: "q6a", text: "Der Fels in der Brandung", gewichte: { "Robust": 2 } },
+      { id: "q6b", text: "Der Schatten im Hintergrund", gewichte: { "Schnell": 1, "Komplex": 1 } },
+      { id: "q6c", text: "Der Anführer mit Gefolge", gewichte: { "Begleiter": 2 } }
+    ]},
+    { id: "q7", frage: "Reine Kraft oder Verzauberung?", optionen: [
+      { id: "q7a", text: "Pure Muskeln und Waffen", gewichte: { "Nahkampf": 1, "Robust": 1 } },
+      { id: "q7b", text: "Magie in jeder Form", gewichte: { "Zauber": 1, "Fernkampf": 1 } },
+      { id: "q7c", text: "Etwas dazwischen", gewichte: { "Komplex": 1 } }
+    ]}
   ]
+};
+window.scoreQuiz = function (classes, quiz, answers) {
+  var vocab = window.POE_DATA.vocabulary;
+  var picked = [];
+  for (var i = 0; i < quiz.length; i++) {
+    for (var j = 0; j < quiz[i].optionen.length; j++) {
+      var opt = quiz[i].optionen[j];
+      if (answers.indexOf(opt.id) !== -1) picked.push(opt.gewichte);
+    }
+  }
+  return classes.map(function (cls) {
+    var score = 0;
+    var matched = [];
+    for (var v = 0; v < vocab.length; v++) {
+      var tag = vocab[v];
+      if (cls.tags.indexOf(tag) === -1) continue;
+      var hit = false;
+      for (var p = 0; p < picked.length; p++) {
+        if (picked[p][tag]) {
+          score += picked[p][tag];
+          hit = true;
+        }
+      }
+      if (hit) matched.push(tag);
+    }
+    return { id: cls.id, score: score, matched: matched };
+  }).sort(function (a, b) { return b.score - a.score; });
 };
 /* DATA-END */
 </script>
@@ -435,11 +575,21 @@ window.POE_DATA = {
     });
   }
 
+  function setActiveTab(tabId) {
+    var tabs = ['tab-klassen', 'tab-quiz'];
+    for (var i = 0; i < tabs.length; i++) {
+      var tab = document.getElementById(tabs[i]);
+      var active = tabs[i] === tabId;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+    }
+  }
+
   function showGallery() {
     document.getElementById('view-gallery').hidden = false;
     document.getElementById('view-detail').hidden = true;
-    document.getElementById('tab-klassen').classList.add('active');
-    document.getElementById('tab-klassen').setAttribute('aria-selected', 'true');
+    document.getElementById('view-quiz').hidden = true;
+    setActiveTab('tab-klassen');
   }
 
   function showDetail(classId) {
@@ -451,8 +601,91 @@ window.POE_DATA = {
     renderDetail(cls);
     document.getElementById('view-gallery').hidden = true;
     document.getElementById('view-detail').hidden = false;
-    document.getElementById('tab-klassen').classList.add('active');
-    document.getElementById('tab-klassen').setAttribute('aria-selected', 'true');
+    document.getElementById('view-quiz').hidden = true;
+    setActiveTab('tab-klassen');
+    window.scrollTo(0, 0);
+  }
+
+  var quizAnswers = [];
+  var quizIndex = 0;
+
+  function renderQuestion() {
+    var q = data.quiz[quizIndex];
+    var total = data.quiz.length;
+    var pct = Math.round(((quizIndex + 1) / total) * 100);
+    var html =
+      '<div class="quiz-card fade-in">' +
+      '<p class="quiz-progress">Frage ' + (quizIndex + 1) + ' von ' + total + '</p>' +
+      '<div class="quiz-bar"><div class="quiz-bar-fill" style="width:' + pct + '%"></div></div>' +
+      '<h2>' + q.frage + '</h2>' +
+      q.optionen.map(function (opt) {
+        return '<button type="button" class="quiz-option" data-opt="' + opt.id + '">' + opt.text + '</button>';
+      }).join('') +
+      '</div>';
+    document.getElementById('quiz-content').innerHTML = html;
+    var buttons = document.querySelectorAll('.quiz-option');
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        quizAnswers.push(this.getAttribute('data-opt'));
+        quizIndex++;
+        renderQuiz();
+      });
+    }
+  }
+
+  function renderResult() {
+    var ranked = window.scoreQuiz(data.classes, data.quiz, quizAnswers);
+    var top3 = ranked.slice(0, 3);
+    var ranks = ['Platz 1', 'Platz 2', 'Platz 3'];
+    var cards = top3.map(function (entry, i) {
+      var cls = findClass(entry.id);
+      var tagList = entry.matched.join(', ');
+      return '<button type="button" class="result-card fade-in" data-id="' + cls.id + '">' +
+        '<span class="rank-badge">' + ranks[i] + '</span>' +
+        '<h3>' + cls.name + '</h3>' +
+        classArt(cls) +
+        '<p class="result-explain">Deine Antworten deuten auf ' + tagList + ' hin – das sind die Stärken von ' + cls.name + '.</p>' +
+        '</button>';
+    }).join('');
+    document.getElementById('quiz-content').innerHTML =
+      '<h2 class="fade-in">Deine Top 3 Klassen</h2>' +
+      cards +
+      '<div class="quiz-actions">' +
+      '<button type="button" class="btn" id="quiz-restart">Quiz neu starten</button>' +
+      '<button type="button" class="btn" id="quiz-all-classes">Alle Klassen ansehen</button>' +
+      '</div>';
+    var resultCards = document.querySelectorAll('.result-card');
+    for (var i = 0; i < resultCards.length; i++) {
+      resultCards[i].addEventListener('click', function () {
+        window.location.hash = '#/klasse/' + this.getAttribute('data-id');
+      });
+    }
+    document.getElementById('quiz-restart').addEventListener('click', function () {
+      quizAnswers = [];
+      quizIndex = 0;
+      renderQuiz();
+    });
+    document.getElementById('quiz-all-classes').addEventListener('click', function () {
+      window.location.hash = '#/klassen';
+    });
+  }
+
+  function renderQuiz() {
+    if (quizIndex < data.quiz.length) {
+      renderQuestion();
+    } else {
+      renderResult();
+    }
+  }
+
+  function showQuiz() {
+    quizAnswers = [];
+    quizIndex = 0;
+    renderQuiz();
+    document.getElementById('view-gallery').hidden = true;
+    document.getElementById('view-detail').hidden = true;
+    document.getElementById('view-quiz').hidden = false;
+    setActiveTab('tab-quiz');
     window.scrollTo(0, 0);
   }
 
@@ -465,6 +698,10 @@ window.POE_DATA = {
     if (hash === '#/klassen') {
       renderGallery();
       showGallery();
+      return;
+    }
+    if (hash === '#/quiz') {
+      showQuiz();
       return;
     }
     var match = hash.match(/^#\/klasse\/([a-z]+)$/);
@@ -487,6 +724,12 @@ window.POE_DATA = {
     if (target.classList.contains('asc-art')) target.remove();
   }, true);
 
+  document.getElementById('tab-klassen').addEventListener('click', function () {
+    window.location.hash = '#/klassen';
+  });
+  document.getElementById('tab-quiz').addEventListener('click', function () {
+    window.location.hash = '#/quiz';
+  });
   window.addEventListener('hashchange', render);
   render();
 })();

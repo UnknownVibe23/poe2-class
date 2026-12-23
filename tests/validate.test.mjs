@@ -8,12 +8,16 @@ import { fileURLToPath } from 'node:url';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 
-function extractData() {
+function extractWindow() {
   const match = html.match(/\/\* DATA-START \*\/([\s\S]*?)\/\* DATA-END \*\//);
   assert.ok(match, 'DATA-START / DATA-END markers present in index.html');
   const sandbox = { window: {} };
   vm.runInNewContext(match[1], sandbox);
-  return JSON.parse(JSON.stringify(sandbox.window.POE_DATA));
+  return sandbox.window;
+}
+
+function extractData() {
+  return JSON.parse(JSON.stringify(extractWindow().POE_DATA));
 }
 
 const data = extractData();
@@ -141,4 +145,73 @@ test('images render at natural size without object-fit', () => {
   assert.ok(html.includes('height: auto'), 'height: auto present');
   assert.ok(!html.includes('object-fit: cover'), 'object-fit: cover gone');
   assert.ok(!html.includes('object-fit: contain'), 'object-fit: contain gone');
+});
+
+test('quiz has exactly 7 questions q1..q7 with valid options and weights', () => {
+  const quiz = data.quiz;
+  assert.ok(Array.isArray(quiz), 'quiz is an array');
+  assert.equal(quiz.length, 7, 'exactly 7 questions');
+  assert.deepEqual(quiz.map((q) => q.id), ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7']);
+  for (const q of quiz) {
+    assert.ok(q.frage.length > 0, `${q.id}: frage non-empty`);
+    assert.ok(Array.isArray(q.optionen) && q.optionen.length >= 2 && q.optionen.length <= 4, `${q.id}: 2-4 options`);
+    for (const opt of q.optionen) {
+      assert.ok(opt.id.length > 0 && opt.text.length > 0, `${q.id}/${opt.id}: id and text non-empty`);
+      const keys = Object.keys(opt.gewichte);
+      assert.ok(keys.length > 0, `${q.id}/${opt.id}: at least one weight`);
+      for (const [tag, weight] of Object.entries(opt.gewichte)) {
+        assert.ok(data.vocabulary.includes(tag), `${q.id}/${opt.id}: weight tag "${tag}" in vocabulary`);
+        assert.ok(typeof weight === 'number' && weight >= 1, `${q.id}/${opt.id}: weight for "${tag}" is a number >= 1`);
+      }
+    }
+  }
+});
+
+test('scoreQuiz hand-verified vector ranks hexe first with score 8', () => {
+  const scoreQuiz = extractWindow().scoreQuiz;
+  assert.equal(typeof scoreQuiz, 'function', 'scoreQuiz defined in data block');
+  const answers = ['q1d', 'q2b', 'q3c', 'q4a', 'q5b', 'q6c', 'q7b'];
+  const ranked = scoreQuiz(data.classes, data.quiz, answers);
+  assert.equal(ranked.length, 10, 'one result per class');
+  assert.equal(ranked[0].id, 'hexe', 'hexe ranks first');
+  assert.equal(ranked[0].score, 8, 'hexe scores 8');
+  for (const entry of ranked.slice(1)) {
+    assert.ok(entry.score <= 5, `${entry.id} scores 5 or less (got ${entry.score})`);
+  }
+  for (let i = 1; i < ranked.length; i++) {
+    assert.ok(ranked[i - 1].score >= ranked[i].score, 'sorted by score descending');
+  }
+  for (const entry of ranked) {
+    const cls = data.classes.find((c) => c.id === entry.id);
+    for (const tag of entry.matched) {
+      assert.ok(cls.tags.includes(tag), `${entry.id}: matched tag "${tag}" is a class tag`);
+      assert.ok(data.vocabulary.includes(tag), `${entry.id}: matched tag "${tag}" in vocabulary order source`);
+    }
+    const unique = new Set(entry.matched);
+    assert.equal(unique.size, entry.matched.length, `${entry.id}: matched tags deduplicated`);
+    const positions = entry.matched.map((t) => data.vocabulary.indexOf(t));
+    for (let i = 1; i < positions.length; i++) {
+      assert.ok(positions[i] > positions[i - 1], `${entry.id}: matched tags in vocabulary order`);
+    }
+  }
+});
+
+test('index.html contains the required quiz UI strings and route', () => {
+  assert.ok(html.includes('Deine Top 3 Klassen'), 'result heading present');
+  assert.ok(html.includes('Quiz neu starten'), 'restart button present');
+  assert.ok(html.includes('Platz 1'), 'rank badge present');
+  assert.ok(html.includes('#/quiz'), 'quiz route present');
+});
+
+test('Lich desc typo is fixed', () => {
+  const lich = data.classes.find((c) => c.id === 'hexe');
+  const lichAsc = lich.ascendancies.find((a) => a.name === 'Lich');
+  assert.ok(lichAsc.desc.includes('Die Lich opfert'), '"Die Lich opfert" present');
+  assert.ok(!lichAsc.desc.includes("Die Lich'"), 'old "Die Lich\'" gone');
+});
+
+test('decisions.md has no "Proposed in PR #2" left', () => {
+  const decisions = fs.readFileSync(path.join(root, 'decisions.md'), 'utf8');
+  assert.ok(!decisions.includes('Proposed in PR #2'), 'no entry still Proposed in PR #2');
+  assert.equal((decisions.match(/Accepted in PR #2/g) || []).length, 4, 'all four entries Accepted in PR #2');
 });
