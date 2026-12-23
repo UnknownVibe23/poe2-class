@@ -101,30 +101,62 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Decision: tags krieger [Nahkampf,Robust,Einsteigerfreundlich], jaegerin [Nahkampf,Fernkampf,Schnell,Einsteigerfreundlich], duellant [Nahkampf,Schnell,Methodisch], schatten [Nahkampf,Komplex,Methodisch], druide [Nahkampf,Zauber,Komplex,Robust]; weights q1d/q6c Begleiter 3, q3b {Schnell 2, Methodisch 1}; verified even spread 40-131 wins per class.
 - Alternatives: reweighting quiz answers only (insufficient), new vocabulary tags (bigger data model change).
 - Decided-by: planner
-- Status: Proposed in PR #5
+- Status: Accepted in PR #5
 
 ## D14: Quiz answers persist across hash navigation
 - Context: opening a class from quiz results and pressing back restarted the quiz because the route reset answers (D09 rule).
 - Decision: quiz answers persist across hash navigation; reset ONLY via "Quiz neu starten" or explicit Quiz tab activation; supersedes the D09 reset rule.
 - Alternatives: persisting to sessionStorage (survives reloads but untestable offline, not required).
 - Decided-by: planner
-- Status: Proposed in PR #5
+- Status: Accepted in PR #5
 
 ## D15: Master-at-Arms shipped with 1.0
 - Context: the Master-at-Arms desc claimed it arrives after the 1.0 start; GGG's official full-release page confirms both Duelist ascendancies (Knight, Master-at-Arms) shipped with 1.0 on 2026-12-11.
 - Decision: desc rewritten (third weapon set, thrown weapons, expert in a thousand forms of combat).
 - Alternatives: keep a release-note style caveat (wrong).
 - Decided-by: planner
-- Status: Proposed in PR #5
+- Status: Accepted in PR #5
 
 ## D16: 1.0 rework text updates
 - Context: 1.0 reworked the Mercenary reload (background reloads), Infernalist (hound pack, Demon Magus), Blood Mage (tendrils, reservoir, raising the slain) and Acolyte of Chayula (Decay, chaos ailments); Druid has Bear/Wolf/Wyvern forms via Talisman.
 - Decision: Söldner/Infernalist/Blood Mage/Acolyte/Invoker descs and Druide desc + weapons updated accordingly, incl. "Sprenggeschosse"/"Blitzbolzen" wording and client terms "Zauberschutz"/"Abgründiger Lich".
 - Decided-by: planner
-- Status: Proposed in PR #5
+- Status: Accepted in PR #5
 
 ## D17: German ascendancy names via nameDe field
 - Context: German client uses German ascendancy names (cross-verified marvolomania.de + 4fansites.de against client data).
 - Decision: new nameDe field per ascendancy; display shows "nameDe (name)" when they differ, single name when identical; desc first-mentions aligned to client names; English name stays the data key.
 - Decided-by: planner
-- Status: Proposed in PR #5
+- Status: Accepted in PR #5
+
+## D18: Martial Artist kurz/desc rewritten (illusions, runes, bells)
+- Context: the Martial Artist kurz/desc claimed pure martial arts "ohne viel Magie" and mastery of "drei der sieben Hüllen-Techniken"; the official 0.5.0 patch notes instead describe a master of illusions empowered by runes socketed into his body, creating illusions, summoning illusory bells, and excelling at unarmed combat (no seven techniques documented).
+- Decision: kurz and desc rewritten (illusions, runes, bells; magic acknowledged; Hüllen-Techniken claim dropped).
+- Alternatives: keep the Hüllen-Techniken wording with corrected count "drei" (term itself unverified).
+- Decided-by: planner
+- Status: Proposed in PR #6
+
+## D19: class weapon lists corrected (krieger/zauberin/hexe)
+- Context: weapon lists were unverified; krieger listed "Zweihandhämmer, Schilde" (too narrow, wrong type name) and zauberin/hexe both listed "Zauberstäbe, Fokus" (identical). Official class data: Warrior = maces and shields; Sorceress = staves and wands, focus off-hand; Witch = wands and sceptres (sceptres for Spirit/minions).
+- Decision: krieger "Streitkolben, Schilde"; zauberin "Stäbe, Zauberstäbe, Fokus"; hexe "Zauberstäbe, Zepter, Fokus". German base-type names approved by Michael; a wording amendment can follow if the client differs.
+- Decided-by: planner
+- Status: Proposed in PR #6
+
+## D20: Smith of Kitava kurz/desc rewritten (no "verflucht", normal body armour restriction)
+- Context: the Smith of Kitava kurz claimed he "verflucht" weapons (unsupported); official sources describe master blacksmiths who forge their weapon "quite literally", and the ascendancy's Smith's Masterwork restricts him to a Normal Body Armour.
+- Decision: kurz rewritten and one desc clause added stating the normal-body-armour restriction.
+- Decided-by: planner
+- Status: Proposed in PR #6
+
+## D21: Shaman kurz generalized to all shapeshift forms
+- Context: the Shaman kurz said "Verwandelt sich in den Bären", but shapeshift forms (bear, wolf, wyvern) are Druid class-wide, not Shaman-exclusive or bear-only.
+- Decision: kurz rewritten to cover Wildgestalten generally ("Bär, Wolf oder Wyvern").
+- Decided-by: planner
+- Status: Proposed in PR #6
+
+## D22: Lich desc ending fixed for gender consistency
+- Context: the Lich desc opens masculine ("Der Lich", per client "der Lich") but ended "Die düsterste Hexe von allen" (gender clash).
+- Decision: ending replaced with "Der düsterste Pakt, den eine Hexe eingehen kann." — the Hexe remains the player-class reference, the sentence subject stays masculine.
+- Alternatives: "Der düsterste Hexenmeister von allen."
+- Decided-by: planner
+- Status: Proposed in PR #6

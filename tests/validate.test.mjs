@@ -434,3 +434,35 @@ test('ascendancy headings render nameDe with English name in parentheses when di
   assert.ok(app.includes("a.nameDe === a.name ? a.nameDe : a.nameDe + ' (' + a.name + ')'"), 'display rule: nameDe (name) only when they differ');
   assert.ok(app.includes("'<h4>' + ascDisplayName(a) + '</h4>'"), 'detail view renders ascDisplayName in the heading');
 });
+
+test('poe-006 class weapons values are verbatim', () => {
+  const byId = Object.fromEntries(data.classes.map((c) => [c.id, c]));
+  assert.equal(byId.krieger.weapons, 'Streitkolben, Schilde');
+  assert.equal(byId.zauberin.weapons, 'Stäbe, Zauberstäbe, Fokus');
+  assert.equal(byId.hexe.weapons, 'Zauberstäbe, Zepter, Fokus');
+});
+
+test('index.html contains the poe-006 strings and none of the removed ones', () => {
+  const required = [
+    'Illusionen, Geisterglocken und Runen auf der Haut',
+    'Runen in seiner Haut verstärken seine Kunst',
+    'Schmiedet Waffen buchstäblich lebendig',
+    'verzichtet dafür aber auf alles außer einer gewöhnlichen Körperpanzerung',
+    'Tobt in Wildgestalt als Bär, Wolf oder Wyvern',
+    'Der düsterste Pakt, den eine Hexe eingehen kann',
+  ];
+  for (const s of required) {
+    assert.ok(html.includes(s), `index.html contains "${s}"`);
+  }
+  const removed = [
+    'ohne viel Magie',
+    'sieben Hüllen-Techniken',
+    'Zweihandhämmer',
+    'verflucht Waffen',
+    'Verwandelt sich in den Bären',
+    'Die düsterste Hexe von allen',
+  ];
+  for (const s of removed) {
+    assert.ok(!html.includes(s), `index.html no longer contains "${s}"`);
+  }
+});
