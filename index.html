@@ -175,6 +175,24 @@ main { padding: 0 16px 24px; max-width: 900px; margin: 0 auto; }
 }
 .asc-card h4 { margin: 0 0 6px; font-size: 18px; }
 .asc-card p { margin: 0; }
+.class-art {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  display: block;
+}
+.asc-art {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+.asc-card p.kurz {
+  color: var(--gold-bright);
+  font-style: italic;
+  margin: 0 0 8px;
+}
 footer {
   text-align: center;
   color: var(--muted);
@@ -206,114 +224,116 @@ footer {
 
 <script id="poe-data">
 /* DATA-START */
+const CDN = "https://cdn.mobalytics.gg/cdn-cgi/image/format=auto,width=1000/";
 window.POE_DATA = {
+  CDN: CDN,
   vocabulary: ["Nahkampf","Fernkampf","Zauber","Begleiter","Robust","Schnell","Methodisch","Einsteigerfreundlich","Komplex"],
   attrLabels: { str: "Stärke", dex: "Geschick", int: "Intelligenz" },
   classes: [
     {
       id: "krieger", name: "Krieger", nameEn: "Warrior", attr: ["str"],
-      weapons: "Zweihandhämmer, Schilde", img: "",
+      weapons: "Zweihandhämmer, Schilde", img: CDN + "assets/poe-2/images/guides/classes/warrior.png",
       desc: "Der Krieger ist die klassische Nahkampf-Maschine: schwere Hiebe, dicke Rüstung und Schmetterangriffe, die Gegner in den Boden stampfen. Er ist langsam, aber nahezu unzerstörbar und verwandelt jeden Kampf in ein wuchtiges Schlagabtausch. Perfekt für alle, die aushalten und zuschlagen statt auszuweichen.",
       tags: ["Nahkampf","Robust","Methodisch","Einsteigerfreundlich"],
       ascendancies: [
-        { name: "Titan", kurz: "Baut auf schiere Masse und Wucht: größer, härter, unaufhaltsam." },
-        { name: "Warbringer", kurz: "Kampfschreie und Ahnengeister verstärken ihn und seine Waffen." },
-        { name: "Smith of Kitava", kurz: "Schmiedet und verflucht Waffen mit Blut- und Opfermagie." }
+        { name: "Titan", kurz: "Baut auf schiere Masse und Wucht: größer, härter, unaufhaltsam.", desc: "Der Titan setzt auf schiere Übermacht: gewaltige Schläge, massive Betäubungen und klobige körperliche Verteidigung. Seine Treffer lösen Nachbeben aus, die ganze Gegnergruppen erschüttern. Der Klassiker unter den Krieger-Aszendenzien für alle, die sich wie ein wandelnder Berg fühlen wollen.", img: CDN + "assets/poe-2/images/guides/classes/Warrior-Titan.jpg" },
+        { name: "Warbringer", kurz: "Kampfschreie und Ahnengeister verstärken ihn und seine Waffen.", desc: "Der Warbringer kanalisiert die Macht seiner Ahnen: Kampfschreie, Totems, Jaderüstung und Leichenexplosionen. Er ruft Unterstützung herbei, während er selbst mit wuchtigen Schlägen den Boden aufreißt. Krieger-Spielweise mit einem Schuss alter Tempel-Brutalität.", img: CDN + "assets/poe-2/images/guides/classes/Warrior-Warbringer.jpg" },
+        { name: "Smith of Kitava", kurz: "Schmiedet und verflucht Waffen mit Blut- und Opfermagie.", desc: "Der Kitava-Schmied schmiedet lebende Waffen und passt seine Körperpanzerung direkt im Aszendenz-Baum an. Sein Handwerk ist gepaart mit Kitavas Hunger: brutale, blutige Krieger-Magie. Für Fortgeschrittene, die ihren Krieger verbiegen wollen.", img: CDN + "uploads/images/poe-2/1920x1080_Warrior_SmithofKitava-8c255c1d-7d87-4a4f-af0d-858ed2065941.png" }
       ]
     },
     {
       id: "waldlaeuferin", name: "Waldläuferin", nameEn: "Ranger", attr: ["dex"],
-      weapons: "Bögen", img: "",
+      weapons: "Bögen", img: CDN + "assets/poe-2/images/guides/classes/ranger.png",
       desc: "Die Waldläuferin greift aus der Distanz an: Mit dem Bogen erlegt sie Gegner, bevor diese in ihre Nähe kommen. Sie ist flink, weicht geschickt aus und trifft mit präzisen Schüssen. Wer Abstand liebt und sich frei bewegen will, ist hier genau richtig.",
       tags: ["Fernkampf","Schnell","Einsteigerfreundlich"],
       ascendancies: [
-        { name: "Deadeye", kurz: "Präzise, tödliche Schüsse mit Fokus auf Kritik und Tempo." },
-        { name: "Pathfinder", kurz: "Tränke und Elixiere machen sie zur Überlebenskünstlerin." }
+        { name: "Deadeye", kurz: "Präzise, tödliche Schüsse mit Fokus auf Kritik und Tempo.", desc: "Die Deadeye ist die Präzisionsschützin: mehr Projektile, mehr Bewegungstempo beim Angreifen und Boni auf Distanz. Pfeile regnen auf alles, was nicht rechtzeitig wegrennt. Die geradlinigste Wahl für reinen Bogen-Schaden.", img: CDN + "assets/poe-2/images/guides/classes/Ranger-Deadeye.jpg" },
+        { name: "Pathfinder", kurz: "Tränke und Elixiere machen sie zur Überlebenskünstlerin.", desc: "Die Pfadfinderin lebt von Fläschchen und Giften: Sie gibt Fläschchenladungen für mächtige Elixiere aus und skaliert lähmende Gift-Builds. Viel Mikromanagement mit hohem Ertrag. Für Waldläuferinnen mit einer Alchemie-Ader.", img: CDN + "assets/poe-2/images/guides/classes/Ranger-Pathfinder.jpg" }
       ]
     },
     {
       id: "jaegerin", name: "Jägerin", nameEn: "Huntress", attr: ["dex"],
-      weapons: "Speere", img: "",
+      weapons: "Speere", img: CDN + "assets/poe-2/images/guides/classes/huntress.png",
       desc: "Die Jägerin kämpft mit dem Speer und wechselt flüssig zwischen Nah- und Fernkampf: Sie wirft, stürmt vor und zieht sich wieder zurück. Ihr Stil ist schnell, rhythmisch und belohnt gutes Timing. Ideal für flexible Spieler, die mal Distanz und mal das Getümmel wollen.",
       tags: ["Nahkampf","Fernkampf","Schnell"],
       ascendancies: [
-        { name: "Amazon", kurz: "Verbindet Speerwürfe und Blutfertigkeiten zu tödlichen Kombos." },
-        { name: "Ritualist", kurz: "Verflucht Gegner und stärkt sich mit dunklen Ritualen." },
-        { name: "Spirit Walker", kurz: "Geister und Ahnenkräfte begleiten und lenken ihre Jagd." }
+        { name: "Amazon", kurz: "Verbindet Speerwürfe und Blutfertigkeiten zu tödlichen Kombos.", desc: "Die Amazon ist die zur Perfektion trainierte Jägerin: präzise kritische Treffer, aufgedeckte Schwächen und verstärkte Elementar-Effekte. Sie belohnt aggressives, sauberes Spielen. Wer kritische Treffer liebt, ist hier goldrichtig.", img: CDN + "uploads/images/poe-2/Amazon_Class_Image.png" },
+        { name: "Ritualist", kurz: "Verflucht Gegner und stärkt sich mit dunklen Ritualen.", desc: "Die Ritualistin praktiziert dunkle Azmeri-Traditionen: Blutopfer, Seuchen und korrumpierte Lebenskraft. Sie saugt Gegner-Eigenschaften auf und verstärkt ihren Schmuck. Eine der eigenwilligsten Aszendenzien im Spiel – für Jägerinnen mit Faible fürs Makabre.", img: CDN + "uploads/images/poe-2/Ritualist_Class_Image.png" },
+        { name: "Spirit Walker", kurz: "Geister und Ahnenkräfte begleiten und lenken ihre Jagd.", desc: "Die Geisterwandlerin ruft die Tiergeister der Azmeri an: Hirsch, Eule und Bär. Geister-Stampeden, verstärkte Projektile und ein Bärengeist an ihrer Seite. Wild, schwebend und anders als alles andere.", img: CDN + "uploads/images/poe-2/1920x1080_Huntress_Spiritwalker-aa02831f-634e-4012-8621-81cc45cd93d7.png" }
       ]
     },
     {
       id: "zauberin", name: "Zauberin", nameEn: "Sorceress", attr: ["int"],
-      weapons: "Zauberstäbe, Fokus", img: "",
+      weapons: "Zauberstäbe, Fokus", img: CDN + "assets/poe-2/images/guides/classes/sorceress.png",
       desc: "Die Zauberin ist der klassische Elementarmagier: Frost, Blitz und Feuer fegen Gegnerreihen aus sicherer Entfernung weg. Sie selbst ist glashart, dafür ist ihr Schadenspotenzial gewaltig. Wer große Explosionen liebt, liegt hier richtig.",
       tags: ["Zauber","Fernkampf","Einsteigerfreundlich"],
       ascendancies: [
-        { name: "Stormweaver", kurz: "Verstärkt und verwebt Elementarzauber zu wütenden Stürmen." },
-        { name: "Chronomancer", kurz: "Beugt die Zeit: Zauber wirken schneller, öfter oder versetzt." },
-        { name: "Disciple of Varashta", kurz: "Meistert verbotene Elementarmacht bis zum apokalyptischen Finale." }
+        { name: "Stormweaver", kurz: "Verstärkt und verwebt Elementarzauber zu wütenden Stürmen.", desc: "Der Sturmweber verstärkt Elementarzauber und Elementar-Zustände, bis ein echter Sturm tobt: Blitze, Frost und schwere Wetter-Effekte überladen Gegnerreihen. Ideal für Zauberinnen, die alle Elemente auf einmal entfesseln wollen.", img: CDN + "assets/poe-2/images/guides/classes/Sorceress-Stormweaver.jpg" },
+        { name: "Chronomancer", kurz: "Beugt die Zeit: Zauber wirken schneller, öfter oder versetzt.", desc: "Der Chronomant manipuliert die Zeit selbst: Er stoppt Gegner, spult die Zeit zurück, um Leben und Mana zu heilen, und setzt sogar Cooldowns zurück. Einzigartig kontrolliertes Spielgefühl. Für Zauberinnen, die die Uhr anhalten wollen.", img: CDN + "assets/poe-2/images/guides/classes/Sorceress-Chronomancer.jpg" },
+        { name: "Disciple of Varashta", kurz: "Meistert verbotene Elementarmacht bis zum apokalyptischen Finale.", desc: "Die Jüngerin des Varashta kombiniert Zauber, Flüche, Diener und Dschinn: Sie hält Gegner mit Hilfskräften in Schach und landet zwischendurch schwere Schläge. Komplex, mächtig und deutlich taktischer als die klassische Zauberin.", img: CDN + "uploads/images/poe-2/1920x1080_Sorceress_DiscipleofVarashta-be1f33df-8edd-4309-b990-19d04e0199e6.png" }
       ]
     },
     {
       id: "soeldnerin", name: "Söldnerin", nameEn: "Mercenary", attr: ["str","dex"],
-      weapons: "Armbrüste", img: "",
+      weapons: "Armbrüste", img: CDN + "assets/poe-2/images/guides/classes/mercenary.png",
       desc: "Die Söldnerin kämpft mit der Armbrust und wechselt die Munition je nach Gegner: Brandgeschosse, Blitzpfeile, Platzpatronen. Sie ist der Tüftler-Typ: Kombos aus Nachladen und Spezialmunition entfalten erst mit etwas Übung ihre volle Wucht. Für methodische Schützen mit Ideen.",
       tags: ["Fernkampf","Methodisch","Komplex"],
       ascendancies: [
-        { name: "Witchhunter", kurz: "Heilige Erschütterungen und Antimagie gegen Untote und Zauberer." },
-        { name: "Gemling Legionnaire", kurz: "Maximiert Attribute und Edelsteine zu kristallener Wucht." },
-        { name: "Tactician", kurz: "Errichtet Gefechtsaufbau und Verstärkungen für jeden Kampf." }
+        { name: "Witchhunter", kurz: "Heilige Erschütterungen und Antimagie gegen Untote und Zauberer.", desc: "Die Hexenjägerin hält Elementartreffer mit ihrem Zauberwächter ab, richtet aber selbst gnadenlos hin: Culling gegen Bosse, Explosionen und schwerer Schaden gegen Zauberer und Untote. Der Inquisitions-Playstyle unter den Söldnerinnen.", img: CDN + "assets/poe-2/images/guides/classes/Mercenary-WitchHunter.jpg" },
+        { name: "Gemling Legionnaire", kurz: "Maximiert Attribute und Edelsteine zu kristallener Wucht.", desc: "Die Gemling-Legionärin pflanzt Edelsteine direkt in ihren Körper: zusätzliche Fertigkeiten, erhöhte Maximalresistenzen und skalierte Edelstein-Werte. Attribute stapeln sich zu kristallener Härte. Für Söldnerinnen, die gern Zahlen maximieren.", img: CDN + "assets/poe-2/images/guides/classes/Mercenary-GemlingLegionnaire.jpg" },
+        { name: "Tactician", kurz: "Errichtet Gefechtsaufbau und Verstärkungen für jeden Kampf.", desc: "Die Taktikerin, ausgebildet in der Schwarzgarde-Elite, kommandiert das Gefecht: Totems, Niederhaltefeuer, Kanonen und Unterstützung für Verbündete. Wer das Feld lieber lenkt als es zu überrennen, spielt sie.", img: CDN + "uploads/images/poe-2/Tactician_Character_Image.png" }
       ]
     },
     {
       id: "moench", name: "Mönch", nameEn: "Monk", attr: ["dex","int"],
-      weapons: "Kampfstäbe", img: "",
+      weapons: "Kampfstäbe", img: CDN + "assets/poe-2/images/guides/classes/monk.png",
       desc: "Der Mönch kämpft mit dem Kampfstab in schnellen Kombos und verwebt Elementarmagie in seine Schläge. Er lebt von Tempo und Schwung: Wer die Rhythmen verinnerlicht, tanzt durch die Gegner. Für Spieler, die schnelle, technische Kampfstile lieben.",
       tags: ["Nahkampf","Schnell","Komplex"],
       ascendancies: [
-        { name: "Invoker", kurz: "Kanalisiert Elementarmacht in blitzschnelle Kampfstile." },
-        { name: "Acolyte of Chayula", kurz: "Chaoskräfte und Dämonenstöße für aggressive Nahkämpfer." },
-        { name: "Martial Artist", kurz: "Reine Kampfkunst: entfesselter Nahkampf ohne viel Magie." }
+        { name: "Invoker", kurz: "Kanalisiert Elementarmacht in blitzschnelle Kampfstile.", desc: "Der Invoker entfesselt Wellen reiner Elementargewalt und kann meditieren, um seinen Energieschild zu verdoppeln. Frost oder Blitz: Gegner einfrieren oder schockieren, je nach Wahl. Der elementschlankste Mönch.", img: CDN + "assets/poe-2/images/guides/classes/Monk-Invoker.jpg" },
+        { name: "Acolyte of Chayula", kurz: "Chaoskräfte und Dämonenstöße für aggressive Nahkämpfer.", desc: "Der Akolyth von Chayula umarmt die Finsternis als Schild und Waffe zugleich: Schatten und Chaos machen ihn nahezu unangreifbar, während er erbarmungslos zuschlägt. Für Mönche, die es richtig düster mögen.", img: CDN + "assets/poe-2/images/guides/classes/Monk-AcolyteofChayula.jpg" },
+        { name: "Martial Artist", kurz: "Reine Kampfkunst: entfesselter Nahkampf ohne viel Magie.", desc: "Der Kampfkünstler hat drei der sieben Hüllen-Techniken gemeistert: wuchtige Flächenangriffe ganz ohne viel Magie, nur pure Meisterschaft. Schnell, hart, unkompliziert. Der direkteste Mönch für Prügler.", img: CDN + "uploads/images/poe-2/1920x1080_Monk_MartialArtist-937fdb49-17e9-49ea-877f-bd37cfa0792f.png" }
       ]
     },
     {
       id: "hexe", name: "Hexe", nameEn: "Witch", attr: ["int"],
-      weapons: "Zauberstäbe, Fokus", img: "",
+      weapons: "Zauberstäbe, Fokus", img: CDN + "assets/poe-2/images/guides/classes/witch.png",
       desc: "Die Hexe schickt untote Diener voran und wirkt selbst Chaos- und Knochenzauber aus der zweiten Reihe. Ihre Brut kämpft und stirbt für sie, während sie lenkt und verflucht. Perfekt für alle, die lieber befehligen als selbst zuzuschlagen.",
       tags: ["Begleiter","Zauber","Einsteigerfreundlich"],
       ascendancies: [
-        { name: "Infernalist", kurz: "Höllenfeuer und Dämonenkräfte: der Pakt mit der Unterwelt." },
-        { name: "Blood Mage", kurz: "Bezahlt Zauber mit eigenem Blut für rohe Macht." },
-        { name: "Lich", kurz: "Seelen und verbotene Künste: düstere Macht ohne Ende." }
+        { name: "Infernalist", kurz: "Höllenfeuer und Dämonenkräfte: der Pakt mit der Unterwelt.", desc: "Die Infernalistin beschwört einen Höllenhund, der Gegner in Brand setzt und Treffer für sie einsteckt. Mit Höllenfeuer-Zaubern und einer Dämonen-Verwandlung wird sie selbst zur Katastrophe. Die klassische Hexe – plus Höllenhund.", img: CDN + "assets/poe-2/images/guides/classes/Witch-Infernalist.jpg" },
+        { name: "Blood Mage", kurz: "Bezahlt Zauber mit eigenem Blut für rohe Macht.", desc: "Die Blutmagierin zahlt ihre Zauber mit eigenem Leben: Blutmagie-Sprüche, kombiniert mit mächtigem Lebensraub von Gegnern. Riskant, aber roh und stark. Für Hexen, die gern am Abgrund entlangtanzen.", img: CDN + "assets/poe-2/images/guides/classes/Witch-Bloodmage.jpg" },
+        { name: "Lich", kurz: "Seelen und verbotene Künste: düstere Macht ohne Ende.", desc: "Die Lich' opfert Teil ihrer Seele in einem Seelenjuwel: Chaos, Flüche und verbotene Macht ohne Ende. Wer tief genug gräbt, findet sogar die versteckte Variante 'Abyssale Lich'. Die düsterste Hexe von allen.", img: "" }
       ]
     },
     {
       id: "druide", name: "Druide", nameEn: "Druid", attr: ["str","int"],
-      weapons: "Stäbe, Wildgestalt", img: "",
+      weapons: "Stäbe, Wildgestalt", img: CDN + "assets/poe-2/images/guides/classes/druid.png",
       desc: "Der Druide vereint Elementarzauber mit der Verwandlung in einen Bären: Mal schleudert er Fels und Blitze, mal zerlegt er Gegner mit Prankenhieben. Zur richtigen Zeit zu wechseln ist der Kern des Spielspaßes. Für alle, die zwei Welten in einer Klasse wollen.",
       tags: ["Nahkampf","Zauber","Komplex"],
       ascendancies: [
-        { name: "Shaman", kurz: "Verwandelt sich in den Bären und ruft Naturgewalten." },
-        { name: "Oracle", kurz: "Weissagung und Elementarmagie: lenkt das Schlachtfeld voraus." }
+        { name: "Shaman", kurz: "Verwandelt sich in den Bären und ruft Naturgewalten.", desc: "Der Schamane kanalisiert die Wut der Natur: Raserei verstärkt seine Zauber, Meteore, Blitze und Eis regnen auf die Gegner. Wild, laut und verheerend. Der Druide für alle, die Wetterkrieg führen wollen.", img: CDN + "uploads/images/poe-2/Shaman_Art_Small.png" },
+        { name: "Oracle", kurz: "Weissagung und Elementarmagie: lenkt das Schlachtfeld voraus.", desc: "Das Orakel hat die Gabe der Voraussicht vollendet: Es erkennt die Bewegungen von Monstern, bevor sie geschehen, und vergibt Passivpunkte aus alternativen Zeitlinien. Vorausdenken als Spielmechanik – der taktischste Druide.", img: CDN + "uploads/images/poe-2/Oracle_Art_Small.png" }
       ]
     },
     {
       id: "duellant", name: "Duellant", nameEn: "Duelist", attr: ["str","dex"],
-      weapons: "Schwerter", img: "",
+      weapons: "Schwerter", img: CDN + "uploads/images/poe2/Duelist%20Asc-18622e0a-02ae-4958-8bb5-d8c3c27cc0cb.jpeg",
       desc: "Der Duellant kämpft mit Schwertern und wechselt zwischen Kampfstellungen (Stances), die seine Angriffe jeweils anders verstärken: Blut, Sand oder pure Klinge. Schnelle, präzise Hiebe und gutes Parieren entscheiden den Kampf. Für Freunde von Eleganz und Geschwindigkeit im Nahkampf.",
       tags: ["Nahkampf","Schnell","Komplex"],
       ascendancies: [
-        { name: "Master-at-Arms", kurz: "Meister aller Waffen: Stances und Boni für jede Lage." },
-        { name: "Knight", kurz: "Ritterliche Disziplin: harte Verteidigung, schwere Hiebe." }
+        { name: "Master-at-Arms", kurz: "Meister aller Waffen: Stances und Boni für jede Lage.", desc: "Wichtig: Der Meister aller Waffen ist zwar angekündigt, kommt aber erst nach dem 1.0-Start ins Spiel – seine Fähigkeiten stehen noch aus. Er wird der Experte in tausend Kampfarten. Wir listen ihn, damit die Übersicht vollständig ist.", img: "" },
+        { name: "Knight", kurz: "Ritterliche Disziplin: harte Verteidigung, schwere Hiebe.", desc: "Der Ritter befehligt die Frontlinie: ein anpassbarer Knappe, der wieder aufsteht, wählbare Reichssturmfahnen, Sturmritte mit dem Streitwagen und Ehrenklingen-Schläge, angetrieben von Valour. Ein Anführer im Duellanten-Gewand.", img: "" }
       ]
     },
     {
       id: "schatten", name: "Schatten", nameEn: "Shadow", attr: ["dex","int"],
-      weapons: "Dolche, Fallen", img: "",
+      weapons: "Dolche, Fallen", img: CDN + "uploads/images/poe-2/shadow-splash-2-1a6ddf12-b046-44ba-aa4c-bb121100dc7d.jpg",
       desc: "Der Schatten ist ein Meuchler: Er schleicht sich an, tötet blitzschnell mit Dolchen und legt im Verborgenen Fallen, die er gezielt zündet. Stealth, Gift und Hinterhalte sind sein Handwerk. Für Spieler, die Gegner austricksen statt sie zu überrennen.",
       tags: ["Nahkampf","Schnell","Komplex"],
       ascendancies: [
-        { name: "Assassin", kurz: "Tötet, bevor ihn jemand sieht: Gift, Krits, Meuchelmord." },
-        { name: "Infiltrator", kurz: "Fallen und Hinterhalte: das perfekte Setup entscheidet." }
+        { name: "Assassin", kurz: "Tötet, bevor ihn jemand sieht: Gift, Krits, Meuchelmord.", desc: "Der Assassine begleicht seine Schuld an den dunklen Gott Prospero – in Blut. Ein Auftrag, ein Ziel: Er tötet, bevor ihn jemand sieht. Stealth, Gift und Präzision. Der klassische Meuchelmörder unter den Schatten.", img: CDN + "uploads/images/poe-2/Shadow_Ascendancy_Assassin-0f901a53-2430-454e-b1e2-9fb469617735.png" },
+        { name: "Infiltrator", kurz: "Fallen und Hinterhalte: das perfekte Setup entscheidet.", desc: "Der Infiltrator ist der Meisterdieb: vorbereitete Cooldowns, blendende Schatten, Lockvögel und der perfekte Coup als Finale. Ertrickst Gegner, statt sie zu überrennen. Für Schatten mit Masterplan.", img: CDN + "uploads/images/poe-2/Shadow_Ascendancy_Infiltrator-a4de6393-26c4-47d8-a74b-dbbbc120687f.png" }
       ]
     }
   ]
@@ -352,6 +372,10 @@ window.POE_DATA = {
       '</svg>';
   }
 
+  function classArt(cls, large) {
+    return '<img class="class-art' + (large ? ' class-art-lg' : '') + '" src="' + cls.img + '" alt="' + cls.name + ' – Klassenporträt" loading="lazy" decoding="async" data-cls="' + cls.id + '" width="1000">';
+  }
+
   function attrBadges(cls) {
     return cls.attr.map(function (a) {
       return '<span class="attr-badge">' + data.attrLabels[a] + '</span>';
@@ -368,7 +392,7 @@ window.POE_DATA = {
     var grid = document.getElementById('gallery-grid');
     grid.innerHTML = data.classes.map(function (cls) {
       return '<article class="class-card">' +
-        '<div class="crest">' + crestSVG(cls) + '</div>' +
+        '<div class="crest">' + (cls.img ? classArt(cls) : crestSVG(cls)) + '</div>' +
         '<h3>' + cls.name + '</h3>' +
         '<p class="name-en">' + cls.nameEn + '</p>' +
         '<p>' + attrBadges(cls) + '</p>' +
@@ -388,12 +412,17 @@ window.POE_DATA = {
 
   function renderDetail(cls) {
     var asc = cls.ascendancies.map(function (a) {
-      return '<div class="asc-card"><h4>' + a.name + '</h4><p>' + a.kurz + '</p></div>';
+      return '<div class="asc-card">' +
+        (a.img ? '<img class="asc-art" src="' + a.img + '" alt="' + a.name + ' – Aszendenz" loading="lazy" decoding="async">' : '') +
+        '<h4>' + a.name + '</h4>' +
+        '<p class="kurz">' + a.kurz + '</p>' +
+        '<p class="desc">' + a.desc + '</p>' +
+        '</div>';
     }).join('');
     document.getElementById('detail-content').innerHTML =
       '<button type="button" class="btn" id="back-btn">← Alle Klassen</button>' +
       '<div class="detail-head">' +
-      '<div class="crest crest-lg">' + crestSVG(cls) + '</div>' +
+      '<div class="crest crest-lg">' + (cls.img ? classArt(cls, true) : crestSVG(cls)) + '</div>' +
       '<h2>' + cls.name + '</h2>' +
       '<p class="name-en">' + cls.nameEn + '</p>' +
       '</div>' +
@@ -446,6 +475,18 @@ window.POE_DATA = {
     }
     window.location.replace('#/klassen');
   }
+
+  document.addEventListener('error', function (event) {
+    var target = event.target;
+    if (!target || target.tagName !== 'IMG') return;
+    var clsId = target.getAttribute('data-cls');
+    if (clsId) {
+      var cls = findClass(clsId);
+      if (cls) target.outerHTML = crestSVG(cls);
+      return;
+    }
+    if (target.classList.contains('asc-art')) target.remove();
+  }, true);
 
   window.addEventListener('hashchange', render);
   render();

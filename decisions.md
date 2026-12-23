@@ -39,3 +39,10 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Alternatives: no divider, bare weapons text, chips for attributes too.
 - Decided-by: coding-agent
 - Status: Accepted in PR #1
+
+## D05: Ascendancy kurz line styled as a gold tagline
+- Context: card poe-002 required the kurz line in the detail view to be "styled as a gold tagline" but did not specify exact CSS.
+- Decision: `.asc-card p.kurz` with gold-bright color, italic style and an 8px bottom margin (specificity needed to override `.asc-card p { margin: 0 }`).
+- Alternatives: reusing the `.chip` pill style or leaving the kurz as plain body text.
+- Decided-by: coding-agent
+- Status: Proposed in PR #2
