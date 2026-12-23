@@ -73,11 +73,11 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Decision: question card is a .quiz-card panel with a "Frage X von 7" line and a 6px gold progress bar (width X/7); options are full-width buttons with min-height 48px; results are full-width tappable .result-card buttons with a gold "Platz N" pill, lazy class art via the existing classArt(), and the verbatim explanation template; the fade-in is a .fade-in class running a 200ms opacity keyframe on the question card and each result card; both tabs set class active + aria-selected per current hash; entering #/quiz resets the in-memory answers.
 - Alternatives: progress as text only (card requires a bar), rank as plain text (card requires a badge), navigating result taps via location.assign instead of hash (breaks phone back button).
 - Decided-by: coding-agent
-- Status: Proposed in PR #3
+- Status: Accepted in PR #3
 
 ## D10: Gender-neutral result explanation
 - Context: the original template ("…genau hier spielt {name} ihre Stärken aus.") is grammatically wrong for masculine class names (e.g. Krieger, Mönch, Druide, Duellant, Schatten); flagged by the coding agent in PR #3 open questions.
 - Decision: template is "Deine Antworten deuten auf {tagList} hin – das sind die Stärken von {name}."
 - Alternatives: per-gender articles (needlessly complex).
 - Decided-by: planner
-- Status: Proposed in PR #3
+- Status: Accepted in PR #3
