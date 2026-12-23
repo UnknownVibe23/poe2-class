@@ -53,3 +53,10 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Alternatives: self-hosting images in the repo (public redistribution of copyrighted art on a public Pages site, rejected).
 - Decided-by: planner
 - Status: Proposed in PR #2
+
+## D07: Artwork displayed uncropped
+- Context: human feedback that cover-cropping cuts the artwork and the text baked into splash images.
+- Decision: .class-art and .asc-art use object-fit: contain with the panel background, so every image is fully visible; letterboxing is accepted as a deliberate framed-portrait look.
+- Alternatives: object-position tweaks with cover (still crops unpredictably across mixed portrait/splash sources).
+- Decided-by: planner
+- Status: Proposed in PR #2

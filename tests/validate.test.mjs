@@ -136,3 +136,8 @@ test('every <img> tag carries referrerpolicy="no-referrer"', () => {
   assert.ok(imgCount >= 2, `at least 2 <img> tags (got ${imgCount})`);
   assert.equal(policyCount, imgCount, 'every <img> has referrerpolicy="no-referrer"');
 });
+
+test('images render uncropped with object-fit: contain', () => {
+  assert.ok(html.includes('object-fit: contain'), 'object-fit: contain present');
+  assert.ok(!html.includes('object-fit: cover'), 'object-fit: cover gone');
+});
