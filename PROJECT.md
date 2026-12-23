@@ -21,3 +21,4 @@ code. Private use only.
 - 2026-12-23: Amendment poe-002b complete: class and ascendancy artwork now render uncropped via object-fit: contain on the dark panel background.
 - 2026-12-23: Amendment poe-002c complete: artwork now renders at natural size (width 100%, height auto, no object-fit) with no cropping and no letterbox bands.
 - 2026-12-23: Card poe-003 complete: 7-question playstyle quiz with tag-weight scoring, top-3 results with class art and explanations, both tabs enabled; 20/20 offline tests pass.
+- 2026-12-23: Amendment poe-003a complete: quiz result explanation template replaced with the gender-neutral wording "Deine Antworten deuten auf {tagList} hin – das sind die Stärken von {name}." (decision D10); all offline tests pass.

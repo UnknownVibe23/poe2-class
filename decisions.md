@@ -74,3 +74,10 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Alternatives: progress as text only (card requires a bar), rank as plain text (card requires a badge), navigating result taps via location.assign instead of hash (breaks phone back button).
 - Decided-by: coding-agent
 - Status: Proposed in PR #3
+
+## D10: Gender-neutral result explanation
+- Context: the original template ("…genau hier spielt {name} ihre Stärken aus.") is grammatically wrong for masculine class names (e.g. Krieger, Mönch, Druide, Duellant, Schatten); flagged by the coding agent in PR #3 open questions.
+- Decision: template is "Deine Antworten deuten auf {tagList} hin – das sind die Stärken von {name}."
+- Alternatives: per-gender articles (needlessly complex).
+- Decided-by: planner
+- Status: Proposed in PR #3
