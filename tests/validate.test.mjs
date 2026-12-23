@@ -84,3 +84,61 @@ test('index.html contains required structural markers', () => {
   assert.ok(html.includes('hashchange'), 'hashchange listener');
   assert.ok(!/<script[^>]*\ssrc=/.test(html), 'no external <script src= tag');
 });
+
+test('CDN constant is exposed on POE_DATA', () => {
+  assert.equal(data.CDN, 'https://cdn.mobalytics.gg/cdn-cgi/image/format=auto,width=1000/');
+});
+
+test('every class img starts with the CDN prefix and ends with an image extension', () => {
+  for (const cls of data.classes) {
+    assert.ok(cls.img.startsWith(data.CDN), `${cls.id}: img starts with CDN prefix`);
+    assert.ok(/\.(png|jpg|jpeg)$/.test(cls.img), `${cls.id}: img ends with .png/.jpg/.jpeg`);
+  }
+});
+
+test('every ascendancy desc is at least 120 characters', () => {
+  for (const cls of data.classes) {
+    for (const asc of cls.ascendancies) {
+      assert.ok(asc.desc.length >= 120, `${cls.id}/${asc.name}: desc at least 120 chars (got ${asc.desc.length})`);
+    }
+  }
+});
+
+test('every ascendancy img is empty or starts with the CDN prefix', () => {
+  for (const cls of data.classes) {
+    for (const asc of cls.ascendancies) {
+      assert.ok(asc.img === '' || asc.img.startsWith(data.CDN), `${cls.id}/${asc.name}: img empty or CDN-prefixed`);
+    }
+  }
+});
+
+test('exactly 23 ascendancy images are non-empty', () => {
+  const withImg = data.classes.flatMap((c) => c.ascendancies).filter((a) => a.img !== '');
+  assert.equal(withImg.length, 23);
+});
+
+test('index.html uses lazy/async images and the renamed title', () => {
+  assert.ok(html.includes('loading="lazy"'), 'loading="lazy" present');
+  assert.ok(html.includes('decoding="async"'), 'decoding="async" present');
+  assert.ok(html.includes('PoE 2 Klassenübersicht'), 'new title wording present');
+  assert.ok(!html.includes('Klassenführer'), 'old wording "Klassenführer" gone');
+});
+
+test('decisions.md has no "Proposed in PR #1" left', () => {
+  const decisions = fs.readFileSync(path.join(root, 'decisions.md'), 'utf8');
+  assert.ok(!decisions.includes('Proposed in PR #1'), 'no entry still Proposed in PR #1');
+  assert.equal((decisions.match(/Accepted in PR #1/g) || []).length, 4, 'all four entries Accepted in PR #1');
+});
+
+test('every <img> tag carries referrerpolicy="no-referrer"', () => {
+  const imgCount = (html.match(/<img/g) || []).length;
+  const policyCount = (html.match(/referrerpolicy="no-referrer"/g) || []).length;
+  assert.ok(imgCount >= 2, `at least 2 <img> tags (got ${imgCount})`);
+  assert.equal(policyCount, imgCount, 'every <img> has referrerpolicy="no-referrer"');
+});
+
+test('images render at natural size without object-fit', () => {
+  assert.ok(html.includes('height: auto'), 'height: auto present');
+  assert.ok(!html.includes('object-fit: cover'), 'object-fit: cover gone');
+  assert.ok(!html.includes('object-fit: contain'), 'object-fit: contain gone');
+});

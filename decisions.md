@@ -17,25 +17,53 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Decision: "Finde die Path-of-Exile-2-Klasse und Aszendenz, die zu deinem Spielstil passt – ein privater, inoffizieller Fan-Guide auf Deutsch."
 - Alternatives: shorter generic description without the fan-guide note.
 - Decided-by: coding-agent
-- Status: Proposed in PR #1
+- Status: Accepted in PR #1
 
 ## D02: Crest SVG internal geometry
 - Context: the card specified the crest outline (radial gradient, double gold frame, corner ornaments, Cinzel initial, blood-red diamond) but not exact coordinates, sizes, or gradient stops.
 - Decision: 200x200 viewBox, outer frame at 6px with 3px stroke and inner frame at 15px with 1px stroke, small rotated-square diamonds at the four corners, initial at font-size 86 baseline y=122, diamond centered at (100,148); gradient id made unique per class (`crestBg-<id>`) to avoid duplicate-id collisions when many crests render on one page.
 - Alternatives: shared single gradient id (risk of duplicate ids in one document).
 - Decided-by: coding-agent
-- Status: Proposed in PR #1
+- Status: Accepted in PR #1
 
 ## D03: CI test command uses a glob
 - Context: the card specified `node --test tests/`, but on Node 22 that bare directory argument is treated as a module path and fails with MODULE_NOT_FOUND; glob patterns (`tests/*.test.mjs`) work.
 - Decision: CI runs `node --test tests/*.test.mjs` (shell-expanded on ubuntu-latest).
 - Alternatives: bare `node --test` (auto-discovery also works but runs any future test files too); literal card command (fails on Node 22).
 - Decided-by: coding-agent
-- Status: Proposed in PR #1
+- Status: Accepted in PR #1
 
 ## D04: Minor presentational choices
 - Context: the card specified components but not their exact placement/labels.
 - Decision: one `.divider` under the header; weapons line prefixed with "Waffen: "; attribute badges styled with a blood-red border to distinguish them from gold tag chips; tab buttons use class `active` + `aria-selected`.
 - Alternatives: no divider, bare weapons text, chips for attributes too.
 - Decided-by: coding-agent
-- Status: Proposed in PR #1
+- Status: Accepted in PR #1
+
+## D05: Ascendancy kurz line styled as a gold tagline
+- Context: card poe-002 required the kurz line in the detail view to be "styled as a gold tagline" but did not specify exact CSS.
+- Decision: `.asc-card p.kurz` with gold-bright color, italic style and an 8px bottom margin (specificity needed to override `.asc-card p { margin: 0 }`).
+- Alternatives: reusing the `.chip` pill style or leaving the kurz as plain body text.
+- Decided-by: coding-agent
+- Status: Proposed in PR #2
+
+## D06: Image requests send no Referer
+- Context: the site is served from GitHub Pages; the image CDN rejects cross-origin requests that carry a Referer header (direct, Referer-free opens of the same URLs succeed).
+- Decision: every generated <img> tag carries referrerpolicy="no-referrer", matching the proven-working Referer-free request shape.
+- Alternatives: self-hosting images in the repo (public redistribution of copyrighted art on a public Pages site, rejected).
+- Decided-by: planner
+- Status: Proposed in PR #2
+
+## D07: Artwork displayed uncropped
+- Context: human feedback that cover-cropping cuts the artwork and the text baked into splash images.
+- Decision: .class-art and .asc-art use object-fit: contain with the panel background, so every image is fully visible; letterboxing is accepted as a deliberate framed-portrait look.
+- Alternatives: object-position tweaks with cover (still crops unpredictably across mixed portrait/splash sources).
+- Decided-by: planner
+- Status: Proposed in PR #2
+
+## D08: Artwork at natural size
+- Context: human feedback that contain-letterboxing bands look bad; cover was rejected earlier for cropping artwork and art-embedded text.
+- Decision: .class-art and .asc-art render at natural aspect ratio (width 100%, height auto, no object-fit). Accepted tradeoff: layout shift while images load on first visit.
+- Alternatives: cover with object-position (crops), contain with background (bands).
+- Decided-by: planner
+- Status: Proposed in PR #2
