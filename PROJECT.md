@@ -1,0 +1,17 @@
+# PROJECT.md — poe2-class
+
+Goal: a private, single-file German website (index.html, inline CSS/JS,
+no frameworks) that helps casual Path of Exile 2 players find a class and
+ascendancy they will enjoy. Mobile-first (360-430px), dark gothic PoE 2
+look (gold/blood-red, Cinzel serif headings), fully German UI, English
+code. Private use only.
+
+## Phases
+1. poe-001: Bootstrap + design system + class data + class gallery
+   (ends playable: all 10 classes browsable on a phone).
+2. poe-002: 26 full ascendancy descriptions + real image URL table
+   with SVG fallback.
+3. poe-003: Quiz (~7 questions), scoring, top-3 results, transitions.
+
+## Status (coder updates at end of each task)
+- 2026-12-23: Card poe-001 in progress.
