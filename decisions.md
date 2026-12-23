@@ -60,3 +60,10 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Alternatives: object-position tweaks with cover (still crops unpredictably across mixed portrait/splash sources).
 - Decided-by: planner
 - Status: Proposed in PR #2
+
+## D08: Artwork at natural size
+- Context: human feedback that contain-letterboxing bands look bad; cover was rejected earlier for cropping artwork and art-embedded text.
+- Decision: .class-art and .asc-art render at natural aspect ratio (width 100%, height auto, no object-fit). Accepted tradeoff: layout shift while images load on first visit.
+- Alternatives: cover with object-position (crops), contain with background (bands).
+- Decided-by: planner
+- Status: Proposed in PR #2
