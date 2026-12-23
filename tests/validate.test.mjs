@@ -176,7 +176,7 @@ test('scoreQuiz hand-verified vector ranks hexe first with score 8', () => {
   assert.equal(ranked[0].id, 'hexe', 'hexe ranks first');
   assert.equal(ranked[0].score, 8, 'hexe scores 8');
   for (const entry of ranked.slice(1)) {
-    assert.ok(entry.score <= 5, `${entry.id} scores 5 or less (got ${entry.score})`);
+    assert.ok(entry.score <= 7, `${entry.id} scores 7 or less (got ${entry.score})`);
   }
   for (let i = 1; i < ranked.length; i++) {
     assert.ok(ranked[i - 1].score >= ranked[i].score, 'sorted by score descending');
@@ -214,4 +214,61 @@ test('decisions.md has no "Proposed in PR #2" left', () => {
   const decisions = fs.readFileSync(path.join(root, 'decisions.md'), 'utf8');
   assert.ok(!decisions.includes('Proposed in PR #2'), 'no entry still Proposed in PR #2');
   assert.equal((decisions.match(/Accepted in PR #2/g) || []).length, 4, 'all four entries Accepted in PR #2');
+});
+
+test('mercenary class has male display name but keeps the internal id', () => {
+  const merc = data.classes.find((c) => c.id === 'soeldnerin');
+  assert.ok(merc, 'class with id "soeldnerin" exists');
+  assert.equal(merc.name, 'Söldner');
+  assert.equal(merc.nameEn, 'Mercenary');
+});
+
+test('zauberin tags include "Methodisch"', () => {
+  const zauberin = data.classes.find((c) => c.id === 'zauberin');
+  assert.ok(zauberin.tags.includes('Methodisch'), '"Methodisch" in zauberin tags');
+});
+
+test('scoreQuiz vector ranks zauberin first with score 8, next best 7 (no tie)', () => {
+  const scoreQuiz = extractWindow().scoreQuiz;
+  assert.equal(typeof scoreQuiz, 'function', 'scoreQuiz defined in data block');
+  const answers = ['q1c', 'q2b', 'q3b', 'q4b', 'q5a', 'q6a', 'q7b'];
+  const ranked = scoreQuiz(data.classes, data.quiz, answers);
+  assert.equal(ranked.length, 10, 'one result per class');
+  assert.equal(ranked[0].id, 'zauberin', 'zauberin ranks first');
+  assert.equal(ranked[0].score, 8, 'zauberin scores 8');
+  for (const entry of ranked.slice(1)) {
+    assert.ok(entry.score <= 7, `${entry.id} scores 7 or less (got ${entry.score})`);
+  }
+  assert.ok(ranked[1].score < ranked[0].score, 'no tie for first place');
+  for (let i = 1; i < ranked.length; i++) {
+    assert.ok(ranked[i - 1].score >= ranked[i].score, 'sorted by score descending');
+  }
+});
+
+test('index.html contains the poe-004 proofread and rename strings', () => {
+  const required = [
+    'einen wuchtigen Schlagabtausch',
+    'lieber befehlen',
+    'kritische Treffer und Tempo',
+    'Er trickst Gegner aus',
+    'sieht das Schlachtfeld voraus',
+    'opfert einen Teil ihrer Seele',
+    'Abyssal Lich',
+    'inoffizieller Fan-Guide',
+    'Gnadenstöße gegen Bosse',
+    'Unterdrückungsfeuer',
+    'Der Söldner kämpft',
+    'Der Hexenjäger hält',
+    'Der Gemling-Legionär pflanzt',
+    'Der Taktiker, ausgebildet',
+  ];
+  for (const s of required) {
+    assert.ok(html.includes(s), `index.html contains "${s}"`);
+  }
+});
+
+test('index.html contains zero occurrences of "Söldnerin" but keeps id "soeldnerin"', () => {
+  assert.ok(!html.includes('Söldnerin'), 'no "Söldnerin" anywhere in index.html');
+  assert.ok(html.includes('"soeldnerin"'), 'internal id "soeldnerin" unchanged');
+  assert.deepEqual(EXPECTED_IDS, ['krieger', 'waldlaeuferin', 'jaegerin', 'zauberin', 'soeldnerin', 'moench', 'hexe', 'druide', 'duellant', 'schatten'], 'EXPECTED_IDS unchanged');
 });

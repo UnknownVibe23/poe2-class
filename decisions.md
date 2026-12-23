@@ -73,11 +73,25 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Decision: question card is a .quiz-card panel with a "Frage X von 7" line and a 6px gold progress bar (width X/7); options are full-width buttons with min-height 48px; results are full-width tappable .result-card buttons with a gold "Platz N" pill, lazy class art via the existing classArt(), and the verbatim explanation template; the fade-in is a .fade-in class running a 200ms opacity keyframe on the question card and each result card; both tabs set class active + aria-selected per current hash; entering #/quiz resets the in-memory answers.
 - Alternatives: progress as text only (card requires a bar), rank as plain text (card requires a badge), navigating result taps via location.assign instead of hash (breaks phone back button).
 - Decided-by: coding-agent
-- Status: Proposed in PR #3
+- Status: Accepted in PR #3
 
 ## D10: Gender-neutral result explanation
 - Context: the original template ("…genau hier spielt {name} ihre Stärken aus.") is grammatically wrong for masculine class names (e.g. Krieger, Mönch, Druide, Duellant, Schatten); flagged by the coding agent in PR #3 open questions.
 - Decision: template is "Deine Antworten deuten auf {tagList} hin – das sind die Stärken von {name}."
 - Alternatives: per-gender articles (needlessly complex).
 - Decided-by: planner
-- Status: Proposed in PR #3
+- Status: Accepted in PR #3
+
+## D11: Mercenary display name is "Söldner", internal id unchanged
+- Context: the site called the Mercenary "Söldnerin", but the class is male; German press is unanimous ("Der Söldner"; mein-mmo lists "Geschlecht: Männlich").
+- Decision: display name is "Söldner"; class and all three ascendancy descriptions use male forms; the internal id "soeldnerin" is kept unchanged to avoid breaking hash URLs, quiz weights and test fixtures.
+- Alternatives: also rename the id (breaks links and fixtures for no user-visible gain).
+- Decided-by: planner
+- Status: Proposed in PR #4
+
+## D12: "Methodisch" tag added to zauberin
+- Context: methodical-caster answer vectors recommended the Söldner instead of the Zauberin.
+- Decision: add "Methodisch" to the zauberin tags; verified scoring vector ["q1c","q2b","q3b","q4b","q5a","q6a","q7b"] now ranks zauberin first at 8 (next best 7, no tie).
+- Alternatives: reweighting quiz answers (broader blast radius).
+- Decided-by: planner
+- Status: Proposed in PR #4
