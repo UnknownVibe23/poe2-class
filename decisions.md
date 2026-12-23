@@ -11,3 +11,31 @@ Template:
 
 Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 "Accepted in PR #N", which the NEXT card's first housekeeping commit does.
+
+## D01: German meta description text
+- Context: the card required a German one-sentence meta description but did not provide the wording.
+- Decision: "Finde die Path-of-Exile-2-Klasse und Aszendenz, die zu deinem Spielstil passt – ein privater, inoffizieller Fan-Guide auf Deutsch."
+- Alternatives: shorter generic description without the fan-guide note.
+- Decided-by: coding-agent
+- Status: Proposed in PR #1
+
+## D02: Crest SVG internal geometry
+- Context: the card specified the crest outline (radial gradient, double gold frame, corner ornaments, Cinzel initial, blood-red diamond) but not exact coordinates, sizes, or gradient stops.
+- Decision: 200x200 viewBox, outer frame at 6px with 3px stroke and inner frame at 15px with 1px stroke, small rotated-square diamonds at the four corners, initial at font-size 86 baseline y=122, diamond centered at (100,148); gradient id made unique per class (`crestBg-<id>`) to avoid duplicate-id collisions when many crests render on one page.
+- Alternatives: shared single gradient id (risk of duplicate ids in one document).
+- Decided-by: coding-agent
+- Status: Proposed in PR #1
+
+## D03: CI test command uses a glob
+- Context: the card specified `node --test tests/`, but on Node 22 that bare directory argument is treated as a module path and fails with MODULE_NOT_FOUND; glob patterns (`tests/*.test.mjs`) work.
+- Decision: CI runs `node --test tests/*.test.mjs` (shell-expanded on ubuntu-latest).
+- Alternatives: bare `node --test` (auto-discovery also works but runs any future test files too); literal card command (fails on Node 22).
+- Decided-by: coding-agent
+- Status: Proposed in PR #1
+
+## D04: Minor presentational choices
+- Context: the card specified components but not their exact placement/labels.
+- Decision: one `.divider` under the header; weapons line prefixed with "Waffen: "; attribute badges styled with a blood-red border to distinguish them from gold tag chips; tab buttons use class `active` + `aria-selected`.
+- Alternatives: no divider, bare weapons text, chips for attributes too.
+- Decided-by: coding-agent
+- Status: Proposed in PR #1
