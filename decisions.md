@@ -46,3 +46,10 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Alternatives: reusing the `.chip` pill style or leaving the kurz as plain body text.
 - Decided-by: coding-agent
 - Status: Proposed in PR #2
+
+## D06: Image requests send no Referer
+- Context: the site is served from GitHub Pages; the image CDN rejects cross-origin requests that carry a Referer header (direct, Referer-free opens of the same URLs succeed).
+- Decision: every generated <img> tag carries referrerpolicy="no-referrer", matching the proven-working Referer-free request shape.
+- Alternatives: self-hosting images in the repo (public redistribution of copyrighted art on a public Pages site, rejected).
+- Decided-by: planner
+- Status: Proposed in PR #2

@@ -373,7 +373,7 @@ window.POE_DATA = {
   }
 
   function classArt(cls, large) {
-    return '<img class="class-art' + (large ? ' class-art-lg' : '') + '" src="' + cls.img + '" alt="' + cls.name + ' – Klassenporträt" loading="lazy" decoding="async" data-cls="' + cls.id + '" width="1000">';
+    return '<img class="class-art' + (large ? ' class-art-lg' : '') + '" src="' + cls.img + '" alt="' + cls.name + ' – Klassenporträt" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-cls="' + cls.id + '" width="1000">';
   }
 
   function attrBadges(cls) {
@@ -413,7 +413,7 @@ window.POE_DATA = {
   function renderDetail(cls) {
     var asc = cls.ascendancies.map(function (a) {
       return '<div class="asc-card">' +
-        (a.img ? '<img class="asc-art" src="' + a.img + '" alt="' + a.name + ' – Aszendenz" loading="lazy" decoding="async">' : '') +
+        (a.img ? '<img class="asc-art" src="' + a.img + '" alt="' + a.name + ' – Aszendenz" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
         '<h4>' + a.name + '</h4>' +
         '<p class="kurz">' + a.kurz + '</p>' +
         '<p class="desc">' + a.desc + '</p>' +

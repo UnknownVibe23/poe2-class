@@ -17,3 +17,4 @@ code. Private use only.
 - 2026-12-23: Card poe-001 in progress.
 - 2026-12-23: Card poe-001 complete: class gallery + detail views shipped in PR #1; 6/6 offline tests pass.
 - 2026-12-23: Card poe-002 complete: site renamed to "PoE 2 Klassenübersicht", 26 full German ascendancy descriptions and real hotlinked artwork with SVG fallback shipped; all offline tests pass.
+- 2026-12-23: Amendment poe-002a complete: all generated image tags now send referrerpolicy="no-referrer" so the CDN accepts the Referer-free requests from GitHub Pages.

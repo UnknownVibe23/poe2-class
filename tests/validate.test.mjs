@@ -129,3 +129,10 @@ test('decisions.md has no "Proposed in PR #1" left', () => {
   assert.ok(!decisions.includes('Proposed in PR #1'), 'no entry still Proposed in PR #1');
   assert.equal((decisions.match(/Accepted in PR #1/g) || []).length, 4, 'all four entries Accepted in PR #1');
 });
+
+test('every <img> tag carries referrerpolicy="no-referrer"', () => {
+  const imgCount = (html.match(/<img/g) || []).length;
+  const policyCount = (html.match(/referrerpolicy="no-referrer"/g) || []).length;
+  assert.ok(imgCount >= 2, `at least 2 <img> tags (got ${imgCount})`);
+  assert.equal(policyCount, imgCount, 'every <img> has referrerpolicy="no-referrer"');
+});
