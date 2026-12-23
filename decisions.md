@@ -87,11 +87,11 @@ Ritual: never edit old entries, except flipping "Proposed in PR #N" to
 - Decision: display name is "Söldner"; class and all three ascendancy descriptions use male forms; the internal id "soeldnerin" is kept unchanged to avoid breaking hash URLs, quiz weights and test fixtures.
 - Alternatives: also rename the id (breaks links and fixtures for no user-visible gain).
 - Decided-by: planner
-- Status: Proposed in PR #4
+- Status: Accepted in PR #4
 
 ## D12: "Methodisch" tag added to zauberin
 - Context: methodical-caster answer vectors recommended the Söldner instead of the Zauberin.
 - Decision: add "Methodisch" to the zauberin tags; verified scoring vector ["q1c","q2b","q3b","q4b","q5a","q6a","q7b"] now ranks zauberin first at 8 (next best 7, no tie).
 - Alternatives: reweighting quiz answers (broader blast radius).
 - Decided-by: planner
-- Status: Proposed in PR #4
+- Status: Accepted in PR #4
